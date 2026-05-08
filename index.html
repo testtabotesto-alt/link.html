@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Printer Workshop</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at top, #0b2740 0%, #050b12 55%, #020409 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Share Tech Mono', 'Courier New', monospace;
+        }
+
+        .card {
+            background:
+                linear-gradient(180deg, #061524 0%, #020814 100%);
+            border: 1px solid #00629B;
+            border-radius: 14px;
+            width: 540px;
+            padding: 40px 36px 32px;
+            position: relative;
+            box-shadow:
+                0 0 28px rgba(0, 98, 155, 0.42),
+                0 0 12px rgba(186, 12, 47, 0.18),
+                inset 0 0 55px rgba(0, 98, 155, 0.08);
+        }
+
+        .card::before,
+        .card::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-color: #BA0C2F;
+            border-style: solid;
+            filter: drop-shadow(0 0 8px rgba(186, 12, 47, 0.8));
+        }
+
+        .card::before {
+            top: 10px;
+            left: 10px;
+            border-width: 2px 0 0 2px;
+        }
+
+        .card::after {
+            bottom: 10px;
+            right: 10px;
+            border-width: 0 2px 2px 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', monospace;
+            color: #EAF7FF;
+            font-size: 20px;
+            letter-spacing: 10px;
+            line-height: 1.55;
+            font-weight: 700;
+            text-shadow:
+                0 0 10px rgba(0, 98, 155, 0.95),
+                0 0 22px rgba(0, 98, 155, 0.55);
+        }
+
+        .subtitle {
+            color: #DCEEFF;
+            font-size: 1rem;
+            line-height: 1.7;
+            text-align: center;
+            margin: 16px 0 28px;
+        }
+
+        .subtitle span {
+            font-size: 1.2rem;
+            color: #8FD8FF;
+            font-weight: bold;
+            text-shadow: 0 0 12px rgba(0, 98, 155, 0.8);
+        }
+
+        .scanner-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .oval-link {
+            width: 285px;
+            height: 170px;
+            border-radius: 50%;
+            border: 2px solid #00629B;
+            background:
+                radial-gradient(circle, rgba(0, 98, 155, 0.28), #030a14 70%);
+            text-decoration: none;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            transition: 0.3s ease;
+            box-shadow:
+                0 0 20px rgba(0, 98, 155, 0.62),
+                inset 0 0 30px rgba(0, 98, 155, 0.22);
+        }
+
+        .oval-link:hover {
+            border-color: #BA0C2F;
+            box-shadow:
+                0 0 30px rgba(186, 12, 47, 0.58),
+                0 0 18px rgba(0, 98, 155, 0.35),
+                inset 0 0 30px rgba(186, 12, 47, 0.18);
+        }
+
+        .oval-link img {
+            width: 82%;
+            height: 82%;
+            object-fit: contain;
+            display: block;
+            position: relative;
+            z-index: 3;
+            filter:
+                drop-shadow(0 0 10px rgba(0, 98, 155, 0.95))
+                drop-shadow(0 0 6px rgba(186, 12, 47, 0.55));
+        }
+
+        .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid #BA0C2F;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .oval-link:hover .pulse-ring {
+            animation: pulse-ring 1s ease-out infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(1);
+                opacity: 0.55;
+            }
+
+            100% {
+                transform: scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        .dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            z-index: 4;
+        }
+
+        .dot-1 {
+            top: 18px;
+            left: 76px;
+            background: #00629B;
+            box-shadow: 0 0 10px rgba(0, 98, 155, 0.95);
+        }
+
+        .dot-2 {
+            top: 28px;
+            right: 58px;
+            background: #BA0C2F;
+            box-shadow: 0 0 10px rgba(186, 12, 47, 0.95);
+        }
+
+        .dot-3 {
+            bottom: 22px;
+            left: 58px;
+            background: #00629B;
+            box-shadow: 0 0 10px rgba(0, 98, 155, 0.95);
+        }
+
+        .dot-4 {
+            bottom: 18px;
+            right: 76px;
+            background: #BA0C2F;
+            box-shadow: 0 0 10px rgba(186, 12, 47, 0.95);
+        }
+
+        .oval-link::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -20%;
+            width: 140%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #BA0C2F, #00629B, transparent);
+            animation: scanline 2s linear infinite;
+            z-index: 5;
+        }
+
+        @keyframes scanline {
+            0% {
+                transform: translateY(0);
+                opacity: 0.85;
+            }
+
+            100% {
+                transform: translateY(170px);
+                opacity: 0;
+            }
+        }
+
+        .scanner-text {
+            color: #DCEEFF;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(0, 98, 155, 0.65);
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid rgba(0, 98, 155, 0.45);
+            margin: 20px 0 18px;
+        }
+
+        .info p {
+            font-size: 1.5rem;
+            color: #EAF7FF;
+            margin: 6px 0;
+        }
+
+        .info span {
+            color: #BA0C2F;
+            text-shadow: 0 0 10px rgba(186, 12, 47, 0.7);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="header">
+            <h1>3D PRINTER<br>WORKSHOP</h1>
+        </div>
+
+        <p class="subtitle">
+            Your workshop ticket is being printed... <br>
+            <span>Tap the printer to register.</span>
+        </p>
+
+        <div class="scanner-wrapper">
+
+            <a class="oval-link" href="https://forms.gle/uan5yv4cGuVHRUjc7" target="_blank">
+                <div class="pulse-ring"></div>
+
+                <div class="dot dot-1"></div>
+                <div class="dot dot-2"></div>
+                <div class="dot dot-3"></div>
+                <div class="dot dot-4"></div>
+
+                <img src="200w.gif" alt="3D Printer">
+            </a>
+
+            <p class="scanner-text">
+                [ TAP THE PRINTED PASS TO REGISTER ]
+            </p>
+
+        </div>
+
+        <hr class="divider">
+
+        <div class="info">
+            <p><span>Target :</span> IEEE BAU RAS </p>
+            <p><span>Status :</span> Ready to Print...</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
